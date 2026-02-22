@@ -1,0 +1,57 @@
+// ── Emoji in displayed name elements ─────────────────────────────────────
+
+// Align emoji images with the surrounding text in post headers,
+// user cards, and profile pages.
+.names .full-name img.emoji,
+.names h1.username img.emoji,
+.user-card-name img.emoji,
+.user-profile-names img.emoji {
+  vertical-align: middle;
+  margin: 0 1px;
+  // Match the line height so they don't push lines apart
+  height: 1.2em;
+  width: auto;
+}
+
+// ── Emoji picker dropdown ─────────────────────────────────────────────────
+
+.emoji-username-picker {
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius, 4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  z-index: 2000;
+  max-height: 220px;
+  overflow-y: auto;
+  min-width: 180px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: var(--font-down-1);
+    color: var(--primary);
+
+    img {
+      flex-shrink: 0;
+    }
+
+    span {
+      color: var(--primary-medium);
+    }
+
+    &:hover,
+    &.focused {
+      background: var(--tertiary-low);
+
+      span {
+        color: var(--primary);
+      }
+    }
+  }
+}
